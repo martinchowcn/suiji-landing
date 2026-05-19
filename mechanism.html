@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUIJI — The Mechanism</title>
+  <meta name="description" content="Modular titanium jewelry. Core-Lock™ precision. One base, infinite expressions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0C0B09;
+      --dark-grey: #2A2A2A;
+      --gold: #C9A96E;
+      --white: #F0F0F0;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --mono: 'Courier Prime', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--serif);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 4rem;
+      background: rgba(12, 11, 9, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      color: var(--white);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 2px;
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--gold);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8rem 4rem 4rem;
+      background: linear-gradient(135deg, #0C0B09 0%, #1A1612 100%);
+      gap: 4rem;
+    }
+
+    .hero-text {
+      flex: 1;
+      max-width: 600px;
+    }
+
+    .hero-text h1 {
+      font-size: 72px;
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: -2px;
+      margin-bottom: 1.5rem;
+      color: var(--white);
+    }
+
+    .hero-text h1 span {
+      color: var(--gold);
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      color: rgba(240, 240, 240, 0.7);
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    /* SPECS */
+    .specs-section {
+      padding: 6rem 4rem;
+      background: var(--black);
+      border-top: 1px solid rgba(201, 169, 110, 0.1);
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .spec-item {
+      border-left: 2px solid var(--gold);
+      padding-left: 1.5rem;
+    }
+
+    .spec-item .label {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .spec-item .value {
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--white);
+    }
+
+    /* MODULAR SYSTEM */
+    .system-section {
+      padding: 8rem 4rem;
+      background: var(--dark-grey);
+      text-align: center;
+    }
+
+    .system-section h2 {
+      font-size: 48px;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    .system-section h2 span {
+      color: var(--gold);
+    }
+
+    .system-intro {
+      max-width: 800px;
+      margin: 0 auto 4rem;
+      font-size: 18px;
+      color: rgba(240, 240, 240, 0.8);
+      line-height: 1.8;
+    }
+
+    .system-visual {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    .system-visual img {
+      width: 100%;
+      max-width: 800px;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    /* HERITAGE */
+    .heritage-section {
+      padding: 8rem 4rem;
+      background: var(--black);
+    }
+
+    .heritage-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .heritage-header h2 {
+      font-size: 48px;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    .heritage-header p {
+      font-size: 18px;
+      color: rgba(240, 240, 240, 0.7);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .heritage-item {
+      padding: 2rem;
+      border: 1px solid rgba(201, 169, 110, 0.2);
+      border-radius: 2px;
+      text-align: center;
+    }
+
+    .heritage-item h3 {
+      font-size: 14px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .heritage-item p {
+      font-size: 14px;
+      color: rgba(240, 240, 240, 0.6);
+      line-height: 1.6;
+    }
+
+    /* CTA */
+    .cta-section {
+      padding: 8rem 4rem;
+      background: linear-gradient(135deg, #1A1612 0%, #0C0B09 100%);
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: 48px;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-section h2 span {
+      color: var(--gold);
+    }
+
+    .cta-text {
+      font-size: 18px;
+      color: rgba(240, 240, 240, 0.7);
+      margin-bottom: 3rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .form-container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 1rem;
+      background: rgba(240, 240, 240, 0.05);
+      border: 1px solid rgba(201, 169, 110, 0.3);
+      color: var(--white);
+      font-family: var(--serif);
+      font-size: 16px;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(201, 169, 110, 0.1);
+    }
+
+    .form-group input::placeholder {
+      color: rgba(240, 240, 240, 0.4);
+    }
+
+    button {
+      width: 100%;
+      padding: 1rem;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    button:hover {
+      background: rgba(201, 169, 110, 0.9);
+      transform: translateY(-2px);
+    }
+
+    .form-note {
+      margin-top: 1.5rem;
+      font-size: 12px;
+      color: rgba(240, 240, 240, 0.5);
+      letter-spacing: 1px;
+    }
+
+    .benefit-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.75rem 1.5rem;
+      background: rgba(201, 169, 110, 0.1);
+      border: 1px solid rgba(201, 169, 110, 0.3);
+      border-radius: 20px;
+      font-size: 14px;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 3rem 4rem;
+      background: var(--black);
+      border-top: 1px solid rgba(201, 169, 110, 0.1);
+      text-align: center;
+      font-size: 14px;
+      color: rgba(240, 240, 240, 0.5);
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 768px) {
+      .hero { flex-direction: column; padding: 6rem 2rem 2rem; }
+      .hero-text h1 { font-size: 48px; }
+      .specs-grid { grid-template-columns: repeat(2, 1fr); }
+      .heritage-grid { grid-template-columns: repeat(2, 1fr); }
+      nav { padding: 1.5rem 2rem; }
+      .nav-links { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">SUIJI</div>
+    <ul class="nav-links">
+      <li><a href="#system">System</a></li>
+      <li><a href="#heritage">Heritage</a></li>
+      <li><a href="#waitlist">Join</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>The <span>Mechanism</span> of Expression</h1>
+      <p>Grade 5 titanium. Core-Lock™ precision. One base. Infinite expressions. Engineered for those who demand perfection in every detail.</p>
+      <button onclick="document.getElementById('waitlist').scrollIntoView();">Join the Waitlist</button>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.recraft.ai/2ef6ff5c-f0f9-4f8a-8e4c-2e7f3d9a5c4b" alt="Titanium jewelry base">
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section class="specs-section">
+    <div class="specs-grid">
+      <div class="spec-item">
+        <div class="label">Material</div>
+        <div class="value">Grade 5</div>
+        <div class="label">Titanium</div>
+      </div>
+      <div class="spec-item">
+        <div class="label">Core Lock</div>
+        <div class="value">±0.5mm</div>
+        <div class="label">Precision</div>
+      </div>
+      <div class="spec-item">
+        <div class="label">Base Diameter</div>
+        <div class="value">9×9×2</div>
+        <div class="label">Millimeters</div>
+      </div>
+      <div class="spec-item">
+        <div class="label">Combinations</div>
+        <div class="value">∞</div>
+        <div class="label">Possibilities</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULAR SYSTEM -->
+  <section class="system-section" id="system">
+    <h2>Infinite <span>Expressions</span></h2>
+    <div class="system-intro">
+      One precision-engineered base. Infinite interchangeable modules. The modular system lets you wear a different statement every day, without compromise.
+    </div>
+    <div class="system-visual">
+      <img src="https://images.recraft.ai/4a2e1f6d-8b3c-4e9a-7f5c-1d2e3a4b5c6d" alt="Modular system visualization">
+    </div>
+  </section>
+
+  <!-- HERITAGE -->
+  <section class="heritage-section" id="heritage">
+    <div class="heritage-header">
+      <h2>Five Thousand <span>Years</span></h2>
+      <p>Rooted in Chinese heritage craftsmanship, reimagined for contemporary minimalism.</p>
+    </div>
+    <div class="heritage-grid">
+      <div class="heritage-item">
+        <h3>花丝</h3>
+        <p>Filigree filament work, layered with precision</p>
+      </div>
+      <div class="heritage-item">
+        <h3>景泰蓝</h3>
+        <p>Cloisonné enamel, vibrant + durable</p>
+      </div>
+      <div class="heritage-item">
+        <h3>錾刻</h3>
+        <p>Chasing & engraving, hand-tooled detail</p>
+      </div>
+      <div class="heritage-item">
+        <h3>竹编</h3>
+        <p>Bamboo weaving, organic geometry</p>
+      </div>
+      <div class="heritage-item">
+        <h3>点翠</h3>
+        <p>Kingfisher feather inlay, iridescent finish</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / WAITLIST -->
+  <section class="cta-section" id="waitlist">
+    <h2>Limited to <span>500</span></h2>
+    <div class="cta-text">
+      First 500 members lock in exclusive benefits: 20% lifetime discount, one free module of choice, and early access to new collections.
+    </div>
+
+    <form class="form-container" onsubmit="handleWaitlist(event)">
+      <div class="form-group">
+        <input type="email" placeholder="Your email" required>
+      </div>
+      <button type="submit">Reserve Your Spot</button>
+      <div class="form-note">✓ No spam. Just craftsmanship.</div>
+    </form>
+
+    <div class="benefit-tag">Limited to First 500</div>
+  </section>
+
+  <footer>
+    <p>SUIJI ATELIER © 2026 | Modular Fine Jewelry | Designed in Shanghai, Engineered for the World</p>
+  </footer>
+
+  <script>
+    function handleWaitlist(e) {
+      e.preventDefault();
+      const email = e.target.querySelector('input[type="email"]').value;
+      alert(`Thank you for your interest! We've reserved your spot.\nConfirmation sent to: ${email}`);
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

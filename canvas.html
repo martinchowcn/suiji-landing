@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUIJI — The Canvas</title>
+  <meta name="description" content="Modular jewelry for the woman who wears many stories. Effortless elegance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF8F4;
+      --warm-grey: #E8E4DC;
+      --charcoal: #3D3A35;
+      --gold: #C9A96E;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: var(--serif);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 4rem;
+      background: rgba(250, 248, 244, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 300;
+      letter-spacing: 4px;
+      color: var(--charcoal);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--charcoal);
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 2px;
+      opacity: 0.6;
+      transition: opacity 0.3s;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--gold);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding: 8rem 4rem 4rem;
+      background: linear-gradient(to right, var(--cream) 0%, #FDF9F3 100%);
+    }
+
+    .hero-content {
+      padding-right: 2rem;
+    }
+
+    .hero-content h1 {
+      font-size: 64px;
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin-bottom: 1.5rem;
+      color: var(--charcoal);
+    }
+
+    .hero-content h1 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-content p {
+      font-size: 18px;
+      color: var(--charcoal);
+      opacity: 0.8;
+      margin-bottom: 2.5rem;
+      line-height: 1.9;
+    }
+
+    button {
+      padding: 1rem 2.5rem;
+      background: var(--gold);
+      color: white;
+      border: none;
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    button:hover {
+      background: rgba(201, 169, 110, 0.9);
+      transform: translateY(-2px);
+    }
+
+    .hero-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 450px;
+      height: auto;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    /* SYSTEM INTRO */
+    .system-intro-section {
+      padding: 6rem 4rem;
+      background: white;
+      border-top: 1px solid var(--warm-grey);
+      border-bottom: 1px solid var(--warm-grey);
+    }
+
+    .system-intro-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4rem;
+    }
+
+    .system-step {
+      text-align: center;
+    }
+
+    .step-number {
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .system-step h3 {
+      font-size: 24px;
+      font-weight: 300;
+      margin-bottom: 1rem;
+      color: var(--charcoal);
+    }
+
+    .system-step p {
+      font-size: 16px;
+      color: var(--charcoal);
+      opacity: 0.7;
+      line-height: 1.8;
+    }
+
+    /* MODULAR SHOWCASE */
+    .showcase-section {
+      padding: 8rem 4rem;
+      background: var(--cream);
+    }
+
+    .showcase-header {
+      text-align: center;
+      margin-bottom: 4rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .showcase-header h2 {
+      font-size: 52px;
+      font-weight: 300;
+      margin-bottom: 1rem;
+      color: var(--charcoal);
+    }
+
+    .showcase-header h2 span {
+      color: var(--gold);
+    }
+
+    .showcase-header p {
+      font-size: 18px;
+      color: var(--charcoal);
+      opacity: 0.75;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      margin-bottom: 4rem;
+    }
+
+    .showcase-item {
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: 4px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .showcase-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* HERITAGE & STORY */
+    .heritage-section {
+      padding: 8rem 4rem;
+      background: white;
+      border-top: 1px solid var(--warm-grey);
+    }
+
+    .heritage-intro {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .heritage-intro h2 {
+      font-size: 52px;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      color: var(--charcoal);
+    }
+
+    .heritage-intro h2 span {
+      color: var(--gold);
+    }
+
+    .heritage-intro p {
+      font-size: 18px;
+      color: var(--charcoal);
+      opacity: 0.75;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.9;
+    }
+
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .heritage-card {
+      padding: 2rem;
+      background: var(--cream);
+      border: 1px solid var(--warm-grey);
+      border-radius: 4px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .heritage-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 24px rgba(201, 169, 110, 0.1);
+    }
+
+    .heritage-card h3 {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .heritage-card p {
+      font-size: 14px;
+      color: var(--charcoal);
+      opacity: 0.7;
+      line-height: 1.6;
+    }
+
+    /* BENEFITS */
+    .benefits-section {
+      padding: 8rem 4rem;
+      background: var(--cream);
+      border-top: 1px solid var(--warm-grey);
+    }
+
+    .benefits-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .benefits-header h2 {
+      font-size: 52px;
+      font-weight: 300;
+      margin-bottom: 1rem;
+      color: var(--charcoal);
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .benefit-item {
+      text-align: center;
+    }
+
+    .benefit-icon {
+      font-size: 48px;
+      margin-bottom: 1rem;
+    }
+
+    .benefit-item h3 {
+      font-size: 20px;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      color: var(--charcoal);
+    }
+
+    .benefit-item p {
+      font-size: 16px;
+      color: var(--charcoal);
+      opacity: 0.7;
+      line-height: 1.8;
+    }
+
+    /* CTA */
+    .cta-section {
+      padding: 8rem 4rem;
+      background: linear-gradient(135deg, white 0%, var(--cream) 100%);
+      text-align: center;
+      border-top: 1px solid var(--warm-grey);
+    }
+
+    .cta-section h2 {
+      font-size: 52px;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      color: var(--charcoal);
+    }
+
+    .cta-section h2 span {
+      color: var(--gold);
+    }
+
+    .cta-text {
+      font-size: 18px;
+      color: var(--charcoal);
+      opacity: 0.75;
+      margin-bottom: 3rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.9;
+    }
+
+    .form-container {
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 1rem;
+      background: white;
+      border: 1px solid var(--warm-grey);
+      color: var(--charcoal);
+      font-family: var(--serif);
+      font-size: 16px;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+    }
+
+    .form-group input::placeholder {
+      color: var(--charcoal);
+      opacity: 0.4;
+    }
+
+    .form-note {
+      margin-top: 1.5rem;
+      font-size: 13px;
+      color: var(--charcoal);
+      opacity: 0.6;
+      letter-spacing: 1px;
+    }
+
+    .benefit-badge {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.75rem 2rem;
+      background: var(--gold);
+      color: white;
+      border-radius: 20px;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 3rem 4rem;
+      background: var(--charcoal);
+      color: white;
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 1px;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 6rem 2rem 2rem; }
+      .hero-content h1 { font-size: 42px; }
+      .system-intro-content { grid-template-columns: 1fr; gap: 2rem; }
+      .showcase-grid { grid-template-columns: 1fr; }
+      .heritage-grid { grid-template-columns: repeat(2, 1fr); }
+      .benefits-grid { grid-template-columns: 1fr; }
+      nav { padding: 1.5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">SUIJI</div>
+    <ul class="nav-links">
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#cta">Join</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Wear a different <span>story</span> every day</h1>
+      <p>One timeless base. Infinite interchangeable modules. Crafted from heritage techniques, designed for the woman who refuses to stay the same.</p>
+      <button onclick="document.getElementById('cta').scrollIntoView();">Find Your First Piece</button>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.recraft.ai/6f4a2d1e-7c5b-4a9e-8d3c-2a1f4e6d7c8b" alt="Woman wearing modular jewelry">
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="system-intro-section" id="how">
+    <div class="system-intro-content">
+      <div class="system-step">
+        <div class="step-number">1</div>
+        <h3>Choose Your Base</h3>
+        <p>Start with a precision-engineered titanium base. Designed to last a lifetime, worn close to your skin.</p>
+      </div>
+      <div class="system-step">
+        <div class="step-number">2</div>
+        <h3>Build Your Modules</h3>
+        <p>Select from our collection of interchangeable modules. Mix heritage patterns with contemporary design.</p>
+      </div>
+      <div class="system-step">
+        <div class="step-number">3</div>
+        <h3>Wear Your Mood</h3>
+        <p>Snap, switch, express. Change your jewelry as often as your feelings shift. No tools needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE -->
+  <section class="showcase-section">
+    <div class="showcase-header">
+      <h2>Beautiful <span>Details</span></h2>
+      <p>Every module is a small work of art. Combining five thousand years of Chinese craftsmanship with contemporary minimalism.</p>
+    </div>
+    <div class="showcase-grid">
+      <div class="showcase-item">
+        <img src="https://images.recraft.ai/7e5f3a2d-6c4b-4f8e-9a1d-3e2c5f7a8d9b" alt="Close-up of heritage detail">
+      </div>
+      <div class="showcase-item">
+        <img src="https://images.recraft.ai/8d6a4e3f-7d5c-5a9f-0b2e-4f3d6g8a9e0c" alt="Modular system detail">
+      </div>
+    </div>
+  </section>
+
+  <!-- HERITAGE -->
+  <section class="heritage-section" id="story">
+    <div class="heritage-intro">
+      <h2>Rooted in <span>Heritage</span></h2>
+      <p>We've reimagined five thousand years of Chinese craftsmanship. Each technique brings depth, texture, and story to every piece you wear.</p>
+    </div>
+    <div class="heritage-grid">
+      <div class="heritage-card">
+        <h3>花丝</h3>
+        <p>Filigree filament work, layered with precision</p>
+      </div>
+      <div class="heritage-card">
+        <h3>景泰蓝</h3>
+        <p>Cloisonné enamel, vibrant + durable</p>
+      </div>
+      <div class="heritage-card">
+        <h3>錾刻</h3>
+        <p>Chasing & engraving, hand-tooled detail</p>
+      </div>
+      <div class="heritage-card">
+        <h3>竹编</h3>
+        <p>Bamboo weaving, organic geometry</p>
+      </div>
+      <div class="heritage-card">
+        <h3>点翠</h3>
+        <p>Kingfisher feather inlay, iridescent finish</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="benefits-section">
+    <div class="benefits-header">
+      <h2>Why <span>SUIJI</span></h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-item">
+        <div class="benefit-icon">⚙️</div>
+        <h3>Precision Engineering</h3>
+        <p>Core-Lock™ technology keeps every module secure. No slipping, no loss.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">♻️</div>
+        <h3>Sustainable Beauty</h3>
+        <p>One base, infinite modules. Buy once, wear forever. Zero waste.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">✨</div>
+        <h3>Daily Ritual</h3>
+        <p>Change your jewelry like you change your outfit. A moment of intention every morning.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="cta">
+    <h2>Join the First <span>500</span></h2>
+    <div class="cta-text">
+      Limited founding members receive 20% lifetime discount, one free module of choice, and first access to new collections.
+    </div>
+
+    <form class="form-container" onsubmit="handleWaitlist(event)">
+      <div class="form-group">
+        <input type="email" placeholder="Your email" required>
+      </div>
+      <button type="submit">Save My Spot</button>
+      <div class="form-note">✓ We'll send you early access details.</div>
+    </form>
+
+    <div class="benefit-badge">Limited to First 500</div>
+  </section>
+
+  <footer>
+    <p>SUIJI ATELIER © 2026 | Modular Fine Jewelry | Designed in Shanghai, Crafted for the World</p>
+  </footer>
+
+  <script>
+    function handleWaitlist(e) {
+      e.preventDefault();
+      const email = e.target.querySelector('input[type="email"]').value;
+      alert(`Welcome to SUIJI!\nWe've reserved your spot. Check your email for early access details.\n\n${email}`);
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

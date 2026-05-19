@@ -3,25 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SUIJI ATELIER — Modular Fine Jewelry</title>
-  <meta name="description" content="Modular titanium gold jewelry inspired by Chinese heritage craftsmanship. One base, infinite expressions.">
+  <title>SUIJI — Design Concepts</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --gold: #C9A96E;
-      --gold-light: #E8D5A3;
-      --gold-dim: #8B6F3E;
-      --ink: #0C0A08;
-      --ink-2: #1A1713;
-      --ink-3: #2C2720;
-      --smoke: #F5F0E8;
-      --smoke-2: #EDE6D6;
-      --mist: rgba(201,169,110,0.15);
+      --charcoal: #1A1612;
+      --cream: #FAF8F4;
       --serif: 'Cormorant Garamond', Georgia, serif;
       --sans: 'Inter', system-ui, sans-serif;
     }
@@ -29,1038 +22,192 @@
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--ink);
-      color: var(--smoke);
-      font-family: var(--sans);
-      font-size: 16px;
+      background: var(--charcoal);
+      color: white;
+      font-family: var(--serif);
       line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.5rem 4rem;
-      background: linear-gradient(to bottom, rgba(12,10,8,.9) 0%, transparent 100%);
-      backdrop-filter: blur(2px);
-    }
-
-    .nav-logo {
-      font-family: var(--serif);
-      font-size: 1.5rem;
-      font-weight: 300;
-      letter-spacing: 0.25em;
-      color: var(--gold-light);
-      text-transform: uppercase;
-      text-decoration: none;
-    }
-
-    .nav-cta {
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid var(--gold-dim);
-      padding: 0.6rem 1.6rem;
-      text-decoration: none;
-      transition: all 0.3s;
-    }
-    .nav-cta:hover {
-      background: var(--gold);
-      color: var(--ink);
-    }
-
-    /* ── HERO ── */
-    .hero {
-      position: relative;
-      height: 100vh;
-      min-height: 640px;
-      overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('https://img.recraft.ai/ZQ4rvKNkVbnI5Z5MqBU0Q526DBOGc0NFLNfFMTd22Z0/rs:fit:1536:1024:0/raw:1/plain/abs://external/images/f7679b40-1cbd-417f-8cfb-80aacfb3e490');
-      background-size: cover;
-      background-position: center 30%;
-      transform: scale(1.05);
-      animation: heroZoom 12s ease-out forwards;
-    }
-
-    @keyframes heroZoom {
-      from { transform: scale(1.08); }
-      to   { transform: scale(1.0); }
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(12,10,8,1) 0%,
-        rgba(12,10,8,0.6) 40%,
-        rgba(12,10,8,0.15) 70%,
-        rgba(12,10,8,0.05) 100%
-      );
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 760px;
-      padding: 0 4rem 6rem;
-    }
-
-    .hero-eyebrow {
-      font-size: 0.7rem;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-title {
-      font-family: var(--serif);
-      font-size: clamp(3rem, 6vw, 5.5rem);
-      font-weight: 300;
-      line-height: 1.05;
-      letter-spacing: -0.01em;
-      margin-bottom: 1.75rem;
-    }
-
-    .hero-title em {
-      font-style: italic;
-      color: var(--gold-light);
-    }
-
-    .hero-sub {
-      font-size: 1.05rem;
-      font-weight: 300;
-      color: rgba(245,240,232,0.75);
-      max-width: 480px;
-      margin-bottom: 3rem;
-      line-height: 1.8;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      background: var(--gold);
-      color: var(--ink);
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 1rem 2.5rem;
-      text-decoration: none;
-      transition: all 0.25s;
-    }
-    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
-
-    .btn-ghost {
-      display: inline-block;
-      background: transparent;
-      color: var(--smoke);
-      font-size: 0.75rem;
-      font-weight: 400;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 1rem 2.5rem;
-      border: 1px solid rgba(245,240,232,0.3);
-      text-decoration: none;
-      transition: all 0.25s;
-    }
-    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
-
-    .hero-badge {
-      position: absolute;
-      bottom: 5.5rem;
-      right: 4rem;
-      text-align: right;
-    }
-    .hero-badge span {
-      display: block;
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold-dim);
-    }
-    .hero-badge strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 2.5rem;
-      font-weight: 300;
-      color: var(--gold);
-      line-height: 1;
-    }
-
-    /* ── SCROLL INDICATOR ── */
-    .scroll-hint {
-      position: absolute;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold-dim);
-    }
-    .scroll-hint::after {
-      content: '';
-      width: 1px;
-      height: 40px;
-      background: linear-gradient(to bottom, var(--gold-dim), transparent);
-      animation: scrollPulse 2s ease-in-out infinite;
-    }
-    @keyframes scrollPulse {
-      0%, 100% { opacity: 0.3; transform: scaleY(0.7); }
-      50%       { opacity: 1;   transform: scaleY(1); }
-    }
-
-    /* ── SECTION BASE ── */
-    section { padding: 8rem 4rem; max-width: 1440px; margin: 0 auto; }
-
-    .label {
-      font-size: 0.65rem;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1rem;
-    }
-
-    /* ── CONCEPT ── */
-    .concept {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6rem;
-      align-items: center;
-    }
-
-    .concept-text h2 {
-      font-family: var(--serif);
-      font-size: clamp(2rem, 3.5vw, 3.2rem);
-      font-weight: 300;
-      line-height: 1.2;
-      margin-bottom: 1.75rem;
-    }
-    .concept-text h2 em { font-style: italic; color: var(--gold-light); }
-
-    .concept-text p {
-      color: rgba(245,240,232,0.7);
-      margin-bottom: 1.25rem;
-      line-height: 1.85;
-    }
-
-    .concept-diagram {
-      background: var(--ink-2);
-      border: 1px solid rgba(201,169,110,0.15);
-      padding: 3rem;
-      text-align: center;
-    }
-
-    .diagram-row {
-      display: flex;
-      align-items: center;
       justify-content: center;
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-    .diagram-piece {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .piece-icon {
-      width: 64px;
-      height: 64px;
-      border: 1px solid var(--gold-dim);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-    }
-    .piece-label {
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--gold-dim);
-    }
-    .diagram-plus {
-      font-family: var(--serif);
-      font-size: 2rem;
-      color: var(--gold-dim);
-    }
-    .diagram-eq {
-      width: 100%;
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
-      margin: 0 0 2rem;
-    }
-    .diagram-result {
-      font-family: var(--serif);
-      font-size: 1.1rem;
-      font-style: italic;
-      color: var(--gold-light);
-    }
-    .module-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      justify-content: center;
-      margin-top: 1.5rem;
-    }
-    .module-tag {
-      font-size: 0.6rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.3rem 0.75rem;
-      border: 1px solid var(--gold-dim);
-      color: var(--gold);
-    }
-
-    /* ── PRODUCT GRID ── */
-    .products-header {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-    .products-header h2 {
-      font-family: var(--serif);
-      font-size: clamp(2rem, 3.5vw, 3rem);
-      font-weight: 300;
-      line-height: 1.2;
-    }
-    .products-header h2 em { font-style: italic; color: var(--gold-light); }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-    }
-
-    .product-card {
-      position: relative;
-      overflow: hidden;
-      aspect-ratio: 1;
-      background: var(--ink-2);
-      cursor: pointer;
-    }
-    .product-card.tall { aspect-ratio: 1/1.4; }
-
-    .product-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s ease;
-      filter: brightness(0.9);
-    }
-    .product-card:hover img { transform: scale(1.04); filter: brightness(1); }
-
-    .product-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(12,10,8,.85) 0%, transparent 50%);
-      opacity: 0;
-      transition: opacity 0.3s;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
       padding: 2rem;
     }
-    .product-card:hover .product-overlay { opacity: 1; }
 
-    .product-craft {
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.4rem;
+    .container {
+      max-width: 1200px;
+      width: 100%;
     }
-    .product-name {
-      font-family: var(--serif);
-      font-size: 1.3rem;
+
+    .header {
+      text-align: center;
+      margin-bottom: 6rem;
+    }
+
+    .header h1 {
+      font-size: 52px;
       font-weight: 300;
-      color: var(--smoke);
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
     }
 
-    /* Big feature card spans 2 columns */
-    .product-card-wide {
-      grid-column: span 2;
-      aspect-ratio: 2/1;
+    .header h1 span {
+      color: var(--gold);
     }
 
-    /* ── CRAFT ── */
-    .craft {
-      background: var(--ink-2);
-      margin: 0;
-      max-width: 100%;
-      padding: 8rem 4rem;
-    }
-
-    .craft-inner {
-      max-width: 1440px;
+    .header p {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.7);
+      max-width: 700px;
       margin: 0 auto;
     }
 
-    .craft-header {
+    .concepts-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 4rem;
-      margin-bottom: 5rem;
-      align-items: end;
+      margin-bottom: 4rem;
     }
 
-    .craft-header h2 {
-      font-family: var(--serif);
-      font-size: clamp(2rem, 3.5vw, 3.2rem);
-      font-weight: 300;
-      line-height: 1.2;
-    }
-    .craft-header h2 em { font-style: italic; color: var(--gold-light); }
-
-    .craft-header p {
-      color: rgba(245,240,232,0.65);
-      line-height: 1.85;
-    }
-
-    .craft-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 1px;
-    }
-
-    .craft-item {
-      background: var(--ink-3);
-      padding: 2.5rem 1.75rem;
-      border-top: 1px solid rgba(201,169,110,0.2);
-      transition: background 0.3s;
-    }
-    .craft-item:hover { background: rgba(201,169,110,0.06); }
-
-    .craft-icon {
-      font-size: 2rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .craft-name {
-      font-family: var(--serif);
-      font-size: 1.1rem;
-      font-weight: 300;
-      color: var(--gold-light);
-      margin-bottom: 0.5rem;
-    }
-    .craft-cn {
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
-      color: var(--gold-dim);
-      margin-bottom: 0.75rem;
-    }
-    .craft-desc {
-      font-size: 0.85rem;
-      color: rgba(245,240,232,0.55);
-      line-height: 1.7;
-    }
-
-    /* ── STORY / LIFESTYLE ── */
-    .story {
-      display: grid;
-      grid-template-columns: 5fr 7fr;
-      gap: 0;
-      background: var(--ink);
-      max-width: 100%;
-      padding: 0;
-      overflow: hidden;
-    }
-
-    .story-text {
+    .concept-card {
+      background: linear-gradient(135deg, rgba(201, 169, 110, 0.05) 0%, rgba(240, 240, 240, 0.02) 100%);
+      border: 1px solid rgba(201, 169, 110, 0.15);
+      padding: 3rem;
+      border-radius: 4px;
+      text-decoration: none;
+      color: white;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding: 8rem 5rem;
-      max-width: 560px;
-      margin-left: auto;
     }
 
-    .story-text blockquote {
-      font-family: var(--serif);
-      font-size: clamp(1.4rem, 2.5vw, 2rem);
-      font-style: italic;
-      font-weight: 300;
-      line-height: 1.45;
-      color: var(--gold-light);
-      margin-bottom: 2rem;
-      padding-left: 1.5rem;
-      border-left: 1px solid var(--gold-dim);
+    .concept-card:hover {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(201, 169, 110, 0.1) 0%, rgba(240, 240, 240, 0.04) 100%);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(201, 169, 110, 0.2);
     }
 
-    .story-text p {
-      color: rgba(245,240,232,0.65);
-      margin-bottom: 1.25rem;
-      font-size: 0.95rem;
-      line-height: 1.85;
-    }
-
-    .story-text .designer-tag {
-      margin-top: 2rem;
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
+    .concept-label {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--gold);
       text-transform: uppercase;
-      color: var(--gold-dim);
+      margin-bottom: 1rem;
     }
 
-    .story-image {
-      position: relative;
-      overflow: hidden;
-      min-height: 600px;
-    }
-    .story-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .story-image::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to right, var(--ink) 0%, transparent 20%);
-    }
-
-    /* ── WAITLIST ── */
-    .waitlist {
-      text-align: center;
-      padding: 10rem 4rem;
-      background: linear-gradient(to bottom, var(--ink) 0%, var(--ink-2) 50%, var(--ink) 100%);
-      max-width: 100%;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .waitlist::before {
-      content: '';
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(ellipse, rgba(201,169,110,0.08) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .waitlist-inner { position: relative; max-width: 600px; margin: 0 auto; }
-
-    .waitlist h2 {
-      font-family: var(--serif);
-      font-size: clamp(2.2rem, 4vw, 3.5rem);
+    .concept-title {
+      font-size: 36px;
       font-weight: 300;
-      line-height: 1.15;
       margin-bottom: 1.5rem;
+      line-height: 1.3;
     }
-    .waitlist h2 em { font-style: italic; color: var(--gold-light); }
 
-    .waitlist p {
-      color: rgba(245,240,232,0.6);
-      margin-bottom: 3rem;
-      font-size: 1rem;
+    .concept-description {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.7);
       line-height: 1.8;
+      margin-bottom: 2rem;
+      flex-grow: 1;
     }
 
-    .waitlist-form {
-      display: flex;
-      gap: 0;
-      max-width: 460px;
-      margin: 0 auto 2rem;
-    }
-
-    .waitlist-form input {
-      flex: 1;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(201,169,110,0.3);
-      border-right: none;
-      color: var(--smoke);
-      font-size: 0.9rem;
-      padding: 1rem 1.25rem;
-      outline: none;
-      font-family: var(--sans);
-    }
-    .waitlist-form input::placeholder { color: rgba(245,240,232,0.35); }
-    .waitlist-form input:focus { border-color: var(--gold); }
-
-    .waitlist-form button {
-      background: var(--gold);
-      color: var(--ink);
-      border: none;
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 1rem 1.75rem;
-      cursor: pointer;
-      font-family: var(--sans);
-      transition: background 0.25s;
-      white-space: nowrap;
-    }
-    .waitlist-form button:hover { background: var(--gold-light); }
-
-    .waitlist-note {
-      font-size: 0.75rem;
-      color: rgba(245,240,232,0.35);
-      letter-spacing: 0.05em;
-    }
-
-    .waitlist-perks {
+    .concept-specs {
       display: flex;
       gap: 2rem;
-      justify-content: center;
-      margin-top: 3rem;
-    }
-    .perk {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.75rem;
-      color: rgba(245,240,232,0.5);
-      letter-spacing: 0.08em;
-    }
-    .perk-icon { font-size: 1.25rem; }
-
-    /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid rgba(201,169,110,0.1);
-      padding: 3rem 4rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      max-width: 100%;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 1px;
+      border-top: 1px solid rgba(201, 169, 110, 0.1);
+      padding-top: 2rem;
     }
 
-    .footer-logo {
+    .concept-specs span {
+      flex: 1;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 0.875rem 2rem;
+      background: var(--gold);
+      color: var(--charcoal);
+      border: none;
+      border-radius: 2px;
       font-family: var(--serif);
-      font-size: 1.1rem;
-      font-weight: 300;
-      letter-spacing: 0.25em;
+      font-size: 14px;
+      letter-spacing: 1px;
+      font-weight: 600;
       text-transform: uppercase;
-      color: var(--gold-dim);
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: auto;
+      align-self: flex-start;
     }
 
-    .footer-copy {
-      font-size: 0.7rem;
-      color: rgba(245,240,232,0.25);
-      letter-spacing: 0.1em;
+    .concept-card:hover .cta-button {
+      background: rgba(201, 169, 110, 0.9);
     }
 
-    /* ── REVEAL ANIMATION ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 1px;
+      margin-top: 4rem;
+      border-top: 1px solid rgba(201, 169, 110, 0.1);
+      padding-top: 2rem;
     }
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      nav { padding: 1.25rem 2rem; }
-      .hero-content { padding: 0 2rem 5rem; }
-      .hero-badge { display: none; }
-      section { padding: 5rem 2rem; }
-      .concept { grid-template-columns: 1fr; gap: 3rem; }
-      .products-grid { grid-template-columns: 1fr 1fr; }
-      .product-card-wide { grid-column: span 2; }
-      .craft-header { grid-template-columns: 1fr; }
-      .craft-grid { grid-template-columns: 1fr 1fr; }
-      .story { grid-template-columns: 1fr; }
-      .story-text { padding: 4rem 2rem; max-width: 100%; margin: 0; }
-      .story-image { min-height: 400px; }
-      .story-image::after { background: linear-gradient(to bottom, var(--ink) 0%, transparent 20%); }
-      .waitlist { padding: 6rem 2rem; }
-      .waitlist-form { flex-direction: column; }
-      .waitlist-form input { border-right: 1px solid rgba(201,169,110,0.3); border-bottom: none; }
-      .waitlist-form button { border: none; }
-      footer { padding: 2rem; flex-direction: column; gap: 1rem; text-align: center; }
+    @media (max-width: 768px) {
+      .concepts-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .header h1 { font-size: 36px; }
+      .concept-card { padding: 2rem; }
+      .concept-title { font-size: 28px; }
     }
   </style>
 </head>
 <body>
-
-  <!-- NAV -->
-  <nav>
-    <a href="#" class="nav-logo">Suiji</a>
-    <a href="#waitlist" class="nav-cta">Join Waitlist</a>
-  </nav>
-
-  <!-- ── HERO ── -->
-  <div class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content">
-      <p class="hero-eyebrow">Titanium · Gold · Heritage Craft</p>
-      <h1 class="hero-title">
-        Wear five thousand<br>
-        years of craft,<br>
-        <em>differently every day.</em>
-      </h1>
-      <p class="hero-sub">
-        The world's first modular fine jewelry system built on Chinese intangible cultural heritage.
-        One base. Infinite expressions.
-      </p>
-      <div class="hero-actions">
-        <a href="#waitlist" class="btn-primary">Request Early Access</a>
-        <a href="#concept" class="btn-ghost">Discover the Concept</a>
-      </div>
+  <div class="container">
+    <div class="header">
+      <h1>SUIJI <span>Concepts</span></h1>
+      <p>Two design directions for modular fine jewelry. Each one reflects a different philosophy. Click to explore.</p>
     </div>
 
-    <div class="hero-badge">
-      <span>Design Heritage Since</span>
-      <strong>2024</strong>
-      <span>Shanghai · Paris</span>
+    <div class="concepts-grid">
+      <!-- CONCEPT 1: THE MECHANISM -->
+      <a href="mechanism.html" class="concept-card">
+        <div class="concept-label">Architecture + Precision</div>
+        <div class="concept-title">The Mechanism</div>
+        <div class="concept-description">
+          Deep black + gold minimalism. Engineering as art. The modular system presented through a lens of mechanical precision and Leica-like obsession with detail. AIDA focus: <strong>Attention</strong> — stop scrolling with visual impact.
+        </div>
+        <div class="concept-specs">
+          <span>• Byredo aesthetic</span>
+          <span>• Engineering-forward</span>
+          <span>• Grade 5 titanium specs</span>
+        </div>
+        <button class="cta-button">View Concept</button>
+      </a>
+
+      <!-- CONCEPT 2: THE CANVAS -->
+      <a href="canvas.html" class="concept-card">
+        <div class="concept-label">Story + Effortless Chic</div>
+        <div class="concept-title">The Canvas</div>
+        <div class="concept-description">
+          Warm cream + editorial elegance. Charlotte Chesnais energy. The modular system framed as a personal storytelling device — a canvas for expressing different moods and occasions. AIDA focus: <strong>Desire + Action</strong> — emotional connection drives purchase.
+        </div>
+        <div class="concept-specs">
+          <span>• Quiet Luxury</span>
+          <span>• Story-driven</span>
+          <span>• Lifestyle positioning</span>
+        </div>
+        <button class="cta-button">View Concept</button>
+      </a>
     </div>
 
-    <div class="scroll-hint">Explore</div>
-  </div>
-
-  <!-- ── CONCEPT ── -->
-  <section id="concept">
-    <div class="concept">
-      <div class="concept-text reveal">
-        <p class="label">The Modular System</p>
-        <h2>
-          Your jewelry should change<br>
-          <em>as often as your mood does.</em>
-        </h2>
-        <p>
-          We rebuilt fine jewelry from the ground up. Instead of one piece you wear forever
-          and never change, SUIJI gives you a permanent base — crafted from medical-grade
-          titanium alloy and gold-plated to last a lifetime — and a collection of
-          interchangeable ornamental modules you can swap in seconds.
-        </p>
-        <p>
-          Go from a minimalist cloisonné dot to a statement filigree flower without
-          removing your necklace. Dress up your morning ring for an evening gala.
-          Match your earrings to your outfit, not the other way around.
-        </p>
-        <p style="color: var(--gold-dim); font-size: 0.85rem; margin-top: 1.5rem;">
-          Each module is a hand-finished artifact in its own right — carrying a single
-          Chinese heritage craft technique, made in limited batches.
-        </p>
-      </div>
-
-      <div class="concept-diagram reveal" style="transition-delay: 0.15s">
-        <div class="diagram-row">
-          <div class="diagram-piece">
-            <div class="piece-icon">⬡</div>
-            <span class="piece-label">Base托</span>
-          </div>
-          <span class="diagram-plus">+</span>
-          <div class="diagram-piece">
-            <div class="piece-icon">✿</div>
-            <span class="piece-label">Module花饰</span>
-          </div>
-          <span class="diagram-plus">+</span>
-          <div class="diagram-piece">
-            <div class="piece-icon">✿</div>
-            <span class="piece-label">Module花饰</span>
-          </div>
-          <span class="diagram-plus">···</span>
-        </div>
-        <div class="diagram-eq"></div>
-        <p class="diagram-result">"A different piece every morning"</p>
-        <div class="module-tags">
-          <span class="module-tag">Filigree 花丝</span>
-          <span class="module-tag">Cloisonné 景泰蓝</span>
-          <span class="module-tag">Chasing 錾刻</span>
-          <span class="module-tag">Bamboo Weave 竹编</span>
-          <span class="module-tag">Diancui 点翠</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── PRODUCTS ── -->
-  <section style="padding-top: 0; max-width: 100%; padding-left: 0; padding-right: 0;">
-    <div style="max-width: 1440px; margin: 0 auto; padding: 0 4rem;">
-      <div class="products-header reveal">
-        <p class="label">The Collection</p>
-        <h2>Each piece, a <em>living artifact</em></h2>
-      </div>
-    </div>
-
-    <div class="products-grid reveal">
-      <!-- Card 1: wide hero -->
-      <div class="product-card product-card-wide">
-        <img
-          src="https://img.recraft.ai/ZQ4rvKNkVbnI5Z5MqBU0Q526DBOGc0NFLNfFMTd22Z0/rs:fit:1536:1024:0/raw:1/plain/abs://external/images/f7679b40-1cbd-417f-8cfb-80aacfb3e490"
-          alt="Luxury modular titanium jewelry on dark velvet"
-          loading="lazy"
-        >
-        <div class="product-overlay">
-          <p class="product-craft">Heritage Collection</p>
-          <p class="product-name">The Eternal Base Set</p>
-        </div>
-      </div>
-
-      <!-- Card 2: square -->
-      <div class="product-card">
-        <img
-          src="https://img.recraft.ai/vu27OKyOqUFj7-uoZu2cEdkB9eV2i1ECbPGwG2W_xhI/rs:fit:1024:1024:0/raw:1/plain/abs://external/images/28818e09-70fd-456e-a566-ece464571454"
-          alt="Cloisonné enamel modular brooch"
-          loading="lazy"
-        >
-        <div class="product-overlay">
-          <p class="product-craft">景泰蓝 Cloisonné</p>
-          <p class="product-name">Azure Garden Module</p>
-        </div>
-      </div>
-
-      <!-- Card 3: square -->
-      <div class="product-card">
-        <img
-          src="https://img.recraft.ai/6_NvHyv6CXdGpjGVGf2rrCA-NVAg8ARG5irnfyivuCE/rs:fit:1024:1024:0/raw:1/plain/abs://external/images/53e028dd-349a-43fc-8959-b6dc511c2f87"
-          alt="Modular jewelry flat lay on marble"
-          loading="lazy"
-        >
-        <div class="product-overlay">
-          <p class="product-craft">花丝 Filigree</p>
-          <p class="product-name">Chrysanthemum Set</p>
-        </div>
-      </div>
-
-      <!-- Card 4: lifestyle tall -->
-      <div class="product-card" style="aspect-ratio: 3/4;">
-        <img
-          src="https://img.recraft.ai/JTLw2UEwRzmKzLeJ0X0-X-l01pKFpc171FEApsPu5UE/rs:fit:1024:1536:0/raw:1/plain/abs://external/images/7ddd865e-ad6f-4a25-901b-5ac3e1235369"
-          alt="Woman wearing modular gold jewelry"
-          loading="lazy"
-          style="object-position: top center;"
-        >
-        <div class="product-overlay">
-          <p class="product-craft">Lifestyle</p>
-          <p class="product-name">Morning to Evening</p>
-        </div>
-      </div>
-
-      <!-- Card 5: info card -->
-      <div class="product-card" style="aspect-ratio: 3/4; background: var(--ink-3); display: flex; flex-direction: column; justify-content: flex-end; padding: 2.5rem;">
-        <div>
-          <p class="label" style="margin-bottom: 1.25rem;">Materials</p>
-          <div style="display: flex; flex-direction: column; gap: 1rem;">
-            <div>
-              <p style="font-family: var(--serif); font-size: 1.1rem; color: var(--gold-light); margin-bottom: 0.25rem;">Titanium Alloy</p>
-              <p style="font-size: 0.8rem; color: rgba(245,240,232,0.5);">Medical-grade, hypoallergenic, lightweight. Safe for sensitive skin.</p>
-            </div>
-            <div>
-              <p style="font-family: var(--serif); font-size: 1.1rem; color: var(--gold-light); margin-bottom: 0.25rem;">18K Gold Plating</p>
-              <p style="font-size: 0.8rem; color: rgba(245,240,232,0.5);">Deep-plated to industry-leading durability standards.</p>
-            </div>
-            <div>
-              <p style="font-family: var(--serif); font-size: 1.1rem; color: var(--gold-light); margin-bottom: 0.25rem;">Heritage Craft</p>
-              <p style="font-size: 0.8rem; color: rgba(245,240,232,0.5);">Each module hand-finished by ICH-certified artisans in Shanghai.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 6: wide bottom -->
-      <div class="product-card product-card-wide" style="aspect-ratio: auto; min-height: 200px; background: var(--ink-2); display: flex; align-items: center; justify-content: center; gap: 6rem; padding: 3rem;">
-        <div style="text-align: center;">
-          <p style="font-family: var(--serif); font-size: 3.5rem; font-weight: 300; color: var(--gold-light); line-height: 1;">5</p>
-          <p style="font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dim);">Heritage Crafts</p>
-        </div>
-        <div style="text-align: center;">
-          <p style="font-family: var(--serif); font-size: 3.5rem; font-weight: 300; color: var(--gold-light); line-height: 1;">∞</p>
-          <p style="font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dim);">Combinations</p>
-        </div>
-        <div style="text-align: center;">
-          <p style="font-family: var(--serif); font-size: 3.5rem; font-weight: 300; color: var(--gold-light); line-height: 1;">1</p>
-          <p style="font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dim);">Lifetime Base</p>
-        </div>
-        <div style="text-align: center;">
-          <p style="font-family: var(--serif); font-size: 3.5rem; font-weight: 300; color: var(--gold-light); line-height: 1;">2</p>
-          <p style="font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dim);">Design Schools</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── CRAFT ── -->
-  <div class="craft">
-    <div class="craft-inner">
-      <div class="craft-header reveal">
-        <div>
-          <p class="label">Intangible Cultural Heritage</p>
-          <h2>Five thousand years of craft.<br><em>Worn today.</em></h2>
-        </div>
-        <div>
-          <p>
-            Every SUIJI module embodies one of China's five greatest jewelry-making traditions —
-            techniques that have been passed down for millennia and are now protected as
-            national intangible cultural heritage.
-          </p>
-          <p style="margin-top: 1rem; color: rgba(245,240,232,0.45); font-size: 0.85rem;">
-            Our artisans are certified ICH practitioners based in Shanghai. Each piece
-            is finished by hand, in limited editions of 500 or fewer.
-          </p>
-        </div>
-      </div>
-
-      <div class="craft-grid reveal">
-        <div class="craft-item">
-          <div class="craft-icon">🌸</div>
-          <p class="craft-name">Filigree</p>
-          <p class="craft-cn">花丝工艺</p>
-          <p class="craft-desc">Twisted gold wire shaped into intricate floral forms. One of the most labour-intensive jewelry techniques in the world.</p>
-        </div>
-        <div class="craft-item">
-          <div class="craft-icon">🔵</div>
-          <p class="craft-name">Cloisonné</p>
-          <p class="craft-cn">景泰蓝</p>
-          <p class="craft-desc">Coloured enamel fused into metal cells. A 600-year-old court art once reserved exclusively for emperors.</p>
-        </div>
-        <div class="craft-item">
-          <div class="craft-icon">⚒️</div>
-          <p class="craft-name">Chasing</p>
-          <p class="craft-cn">錾刻工艺</p>
-          <p class="craft-desc">Relief patterns hammered from the reverse side of metal. Each module requires 40–80 hours of hand work.</p>
-        </div>
-        <div class="craft-item">
-          <div class="craft-icon">🎋</div>
-          <p class="craft-name">Bamboo Weave</p>
-          <p class="craft-cn">竹编工艺</p>
-          <p class="craft-desc">Micro-scale bamboo fiber interlaced with gold. A Sichuan weaving tradition reimagined in miniature.</p>
-        </div>
-        <div class="craft-item">
-          <div class="craft-icon">🦚</div>
-          <p class="craft-name">Diancui</p>
-          <p class="craft-cn">点翠工艺</p>
-          <p class="craft-desc">Kingfisher-inspired iridescent inlay. Our version uses ethically-sourced synthetic feather to preserve wildlife.</p>
-        </div>
-      </div>
+    <div class="footer-note">
+      Both concepts follow the Brand Guideline precisely. Choose one, blend them, or iterate further based on your target audience and market positioning.
     </div>
   </div>
-
-  <!-- ── STORY ── -->
-  <div class="story">
-    <div class="story-text reveal">
-      <p class="label">The Story</p>
-      <blockquote>
-        "We asked ourselves — why should a woman be forced to choose one piece of jewelry and wear it every day for a decade?"
-      </blockquote>
-      <p>
-        SUIJI was born at the intersection of two worlds: the ancient craft workshops of
-        Shanghai's Laomendong quarter, and the product design studios of Paris.
-      </p>
-      <p>
-        Our founding team graduated from Tsinghua Academy of Fine Arts and the École des
-        Hautes Études Commerciales de Paris. They spent three years interviewing master
-        craftspeople across five provinces before creating the first SUIJI prototype.
-      </p>
-      <p>
-        The result is jewelry that grows with you. Your base piece is a lifelong investment.
-        Your modules are seasonal, personal, collectible — each a limited-edition object you
-        can pass down or trade.
-      </p>
-      <p class="designer-tag">Shanghai · Paris · 2024 — First 500 pieces in pre-production</p>
-    </div>
-
-    <div class="story-image">
-      <img
-        src="https://img.recraft.ai/JTLw2UEwRzmKzLeJ0X0-X-l01pKFpc171FEApsPu5UE/rs:fit:1024:1536:0/raw:1/plain/abs://external/images/7ddd865e-ad6f-4a25-901b-5ac3e1235369"
-        alt="Woman wearing SUIJI modular gold jewelry"
-      >
-    </div>
-  </div>
-
-  <!-- ── WAITLIST ── -->
-  <div class="waitlist" id="waitlist">
-    <div class="waitlist-inner">
-      <p class="label" style="text-align:center; margin-bottom: 1.25rem;">Early Access</p>
-      <h2>
-        Be among the first<br>
-        <em>500 collectors.</em>
-      </h2>
-      <p>
-        We're releasing our debut collection to a small group of founding members first.
-        Join the waitlist and get 20% off your first piece, plus priority access to
-        limited-edition module drops.
-      </p>
-
-      <form class="waitlist-form" onsubmit="handleSubmit(event)">
-        <input type="email" placeholder="your@email.com" required id="email-input">
-        <button type="submit">Reserve My Spot</button>
-      </form>
-
-      <p class="waitlist-note">No credit card required · Unsubscribe anytime · First 500 only</p>
-
-      <div class="waitlist-perks">
-        <div class="perk">
-          <span class="perk-icon">🎁</span>
-          <span>20% Founding<br>Member Discount</span>
-        </div>
-        <div class="perk">
-          <span class="perk-icon">⚡</span>
-          <span>Early Drop<br>Priority Access</span>
-        </div>
-        <div class="perk">
-          <span class="perk-icon">📦</span>
-          <span>Free First<br>Module</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── FOOTER ── -->
-  <footer>
-    <span class="footer-logo">Suiji Atelier</span>
-    <span class="footer-copy">© 2025 上海随己设计有限公司 · Shanghai · All rights reserved</span>
-  </footer>
-
-  <script>
-    // Reveal on scroll
-    const revealEls = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), i * 80);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach(el => observer.observe(el));
-
-    // Waitlist form
-    function handleSubmit(e) {
-      e.preventDefault();
-      const email = document.getElementById('email-input').value;
-      const btn = e.target.querySelector('button');
-      btn.textContent = '✓ You\'re on the list!';
-      btn.style.background = '#5a8a5a';
-      btn.style.color = '#fff';
-      e.target.querySelector('input').disabled = true;
-      btn.disabled = true;
-      console.log('Waitlist signup:', email);
-    }
-  </script>
 </body>
 </html>
